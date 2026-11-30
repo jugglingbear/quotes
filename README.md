@@ -2,7 +2,9 @@
 
 A curated collection of memorable quotes from books, games, comics, and life.
 
-This repository is maintained as an **Obsidian vault**, where each quote is stored as an individual Markdown note with YAML frontmatter tags. The collection spans novels, science fiction, fantasy, philosophy, non-fiction, video games, and personal memories.
+This repository is maintained as an **Obsidian vault**, where each quote is stored as an individual Markdown note with
+YAML frontmatter tags. The collection spans novels, science fiction, fantasy, philosophy, non-fiction, video games, and
+personal memories.
 
 ---
 
@@ -93,9 +95,10 @@ the site. In the repository's GitHub Pages settings, select **GitHub Actions** a
 
 ---
 
-## GitHub Copilot Commands
+## Agent Workflows
 
-This repo includes custom instructions for GitHub Copilot (in `.github/copilot-instructions.md`). The following commands are available in Copilot Chat:
+Shared project instructions live in [AGENTS.md](AGENTS.md). The [Copilot entry point](.github/copilot-instructions.md)
+points to the same rules. The following workflows apply to any agent working in this repository:
 
 ### "Sync the repo"
 
@@ -109,7 +112,13 @@ Run this after adding, editing, or removing quote files.
 
 ### "Add a quote"
 
-Copilot will create a new quote file in `vault/quotes/` with proper frontmatter, tags from the 18-tag system, author wikilink, and source work.
+The agent checks for duplicates and creates a quote note with approved tags, author attribution, and source work.
+For screenshots, it shows and imports only the highlighted text. Quote text contains no Markdown emphasis markers;
+clear typos may be corrected, while uncertain wording or attribution is discussed first.
+
+Author indexes and the tag inventory are updated and validated together. Completed, self-contained work is automatically
+committed and pushed unless requested otherwise. Partial work stays local until outstanding questions or problems are
+resolved. See [the Git policy](AGENTS.md#git-usage-policy) for scope and safeguards.
 
 ---
 
@@ -117,7 +126,8 @@ Copilot will create a new quote file in `vault/quotes/` with proper frontmatter,
 
 All quotations remain the **copyright of their respective authors and publishers**.
 
-Quotes are included here under **fair use** for purposes of reference, scholarship, commentary, and literary appreciation. No attempt is made to reproduce substantial portions of any copyrighted work.
+Quotes are included here under **fair use** for purposes of reference, scholarship, commentary, and literary
+appreciation. No attempt is made to reproduce substantial portions of any copyrighted work.
 
 The **structure, formatting, and metadata** of this repository are licensed under the repository license.
 

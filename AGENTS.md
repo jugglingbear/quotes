@@ -4,6 +4,15 @@ This file is the **agent-agnostic** source of truth for AI coding assistants wor
 repository (Copilot, Claude Code, Cursor, Aider, Codex, Continue, etc.). Tool-specific extensions,
 if any, live alongside it (e.g. `.github/copilot-instructions.md`, `.github/instructions/*.md`).
 
+## Instruction Organization
+
+- Keep shared project rules here. The README explains human-facing workflows; the Copilot entry point links here.
+- Detailed Markdown conventions live in `docs/markdown-standards.md`; tag descriptions and live counts live in `tags.md`.
+- Read applicable `.github/instructions/` files when present; do not assume tools automatically load their scope metadata.
+- Honor user-level coding standards when supplied, including the user's global `coding-standards.md`. Keep machine-specific
+  paths and new-project location defaults in user-level instructions rather than copying them into this shared repository.
+- Explicit user requests override project defaults. Preserve the existing toolchain and unrelated user changes.
+
 ---
 
 ## Project Overview
@@ -28,8 +37,157 @@ if any, live alongside it (e.g. `.github/copilot-instructions.md`, `.github/inst
 - `docs/` contains project documentation that does not belong inside the vault.
 - `src/` contains the Astro web UI, including pages, components, layouts, styles, and quote-data helpers.
 - `.github/workflows/deploy-pages.yml` builds and deploys the web UI to GitHub Pages.
-- Before adding a quote or synchronizing derived files, read `.github/copilot-instructions.md` for the complete
-  project-specific format, tag vocabulary, reconciliation procedure, and validation steps.
+- Before adding a quote or synchronizing derived files, follow the quote import, format, tagging, and sync
+  sections below. Read `docs/markdown-standards.md` before editing Markdown.
+
+---
+
+## Quote Import Rules
+
+- Show the complete highlighted passage before importing an image quote. Include only highlighted text, excluding
+  surrounding context unless the user requests it. Remove line-break hyphenation introduced by the source layout.
+- Store quote bodies as plain text without Markdown emphasis markers. Preserve words, punctuation, and paragraph
+  breaks; normalize typography consistently with existing notes.
+- Correct clear transcription typos and punctuation errors, and report substantive corrections. Preserve literary
+  fragments and style. Ask about uncertain wording; do not silently paraphrase or remove dialogue attribution.
+- Check for exact and near duplicates before adding a note. Reuse existing author identities, including known name
+  variants such as Matthew Woodring Stover and Matthew Stover.
+- Confirm uncertain attribution and resolve conflicts between supplied titles and screenshot titles before importing.
+- Choose 1–4 tags by meaning and tone, not merely words appearing in the quote; sarcasm is not necessarily inspiring.
+- Update affected author indexes and the global tag inventory as part of the same unit of work. Validate quote text,
+  metadata, counts, links, changed Markdown, and the production site with `make check` before committing and pushing.
+- Uploaded screenshots are reference material, not collection content. Do not stage `.codex-attachments/` with imports.
+
+## Site and Privacy Preferences
+
+- This is primarily a personal collection for the owner and interested friends. Keep the interface restrained and
+  avoid promotional introductions. Retain the established “Words worth keeping” heading without a final period.
+- Do not add mature-content filtering or hide personal-tagged entries by default.
+- Preserve established anonymized author identities and aliases. Do not restore private full names from older history.
+- Keep the quote vault authoritative; generate the static Astro site directly from quote notes and deploy through
+  GitHub Pages. Do not introduce a separate content database for routine collection maintenance.
+
+## Quote File Format
+
+Every quote lives in `vault/quotes/`. Frontmatter uses **bracketed YAML tags only**:
+
+```yaml
+---
+tags: [funny, clever]
+---
+Author: [[Patrick Rothfuss]]
+Book: [[The Name of the Wind]]
+
+"Quoted text here."
+```
+
+- The `Author:` line uses an Obsidian wikilink: `[[First Last]]` or `[[Author_ID|Display Name]]` when the clean
+  filename differs from the displayed name.
+- Source fields vary: `Book:`, `Game:`, `Comic:`, `Source:`, `Developer:`, `Poet:`, etc.
+- A few edge-case files lack an `Author:` line (e.g. dialogue format, personal memoir).
+
+## Tag System (18 tags)
+
+Only these tags are valid. See `tags.md` for full descriptions and counts.
+
+| Category | Tags |
+|----------|------|
+| Tone | funny, crude, dark, angry |
+| Depth | profound, clever, insightful |
+| Emotional | inspiring, romantic, sad, comforting |
+| Subject | insult, faith, family, death, craft |
+| Meta | favorite, personal |
+
+Assign **1–4 tags** per quote. Prefer specificity over volume.
+
+## Author Page Format
+
+Author pages live in `vault/authors/`. Simple author names use underscores in place of spaces. An aliased author link
+such as `[[M_Contolencu|M. Contolencu]]` uses the link target (`M_Contolencu.md`) as the filename. Each page is
+**auto-generated** and should not be hand-edited. Format:
+
+```markdown
+# Display Name
+
+**N quotes** from **M works**
+
+## Tags
+
+`tag1` (count) · `tag2` (count) · ...
+
+*Primary vibes: top1, top2, top3*    ← only if author has 3+ quotes
+
+## Works
+
+### Book Title
+
+*Source type* (only shown if not a Book)
+
+- [[Quote title 1]]
+- [[Quote title 2]]
+
+### Other
+
+- [[Standalone quote]]
+```
+
+- Works are grouped by the source field value (Book, Game, Comic, etc.).
+- Quotes with no identified work go under **Other**.
+- The "Primary vibes" line lists the top 3 tags by count for that author.
+- Unknown or anonymous authors go in `Unknown_Author.md`.
+
+## Sync Repo
+
+When the user asks to **"sync the repo"** (or "sync", "update the repo", etc.), perform these steps:
+
+### 1. Regenerate `tags.md`
+
+Scan every `vault/quotes/*.md` file, extract the `tags: [...]` frontmatter, and rebuild `tags.md` with:
+
+- Updated counts per tag
+- Total quote count and average tags per quote
+- Keep the existing category groupings (Tone / Depth / Emotional / Subject / Meta) and descriptions
+
+If any tag appears in a quote file that is **not** in the 18-tag system, flag it as a warning.
+
+### 2. Reconcile all `vault/authors/` pages in place
+
+Scan every `vault/quotes/*.md` file and build the complete desired author-page contents in memory. Then reconcile
+`vault/authors/` without deleting the directory or its existing pages first:
+
+1. **Parse each quote file** to extract:
+   - Tags from YAML frontmatter
+   - Author identity from the `Author:` wikilink. For `[[Target|Display Name]]`, use `Target` as the filename ID and
+     `Display Name` as the author name; otherwise use the link text for both.
+   - Source work from `Book:`, `Game:`, `Comic:`, `Source:`, `Developer:`, `Poet:` lines (strip wikilink brackets)
+   - Source type (the field name, e.g. "Game", "Comic" — default to "Book" if `Book:` is used)
+
+2. **Group quotes by author**, then by work.
+
+3. **Generate the author page** following the format above:
+   - Filename: aliased links use the link target plus `.md`; simple links replace spaces with underscores (`_`)
+   - `[[Unknown]]` or no usable attribution → `Unknown_Author.md`
+   - Quote count, work count, tag breakdown sorted by count descending
+   - "Primary vibes" line for authors with 3+ quotes (top 3 tags)
+   - Works sections with H3 headings, source type annotation if not a Book, wikilinked quote titles
+   - Quotes with no identified work go under `### Other`
+
+4. **Write the desired pages**:
+   - Rewrite an existing author page in place when its generated content has changed.
+   - Leave an existing page untouched when its content already matches.
+   - Create pages that do not exist yet.
+   - Report obsolete pages that are no longer in the desired author set. Do not delete them without explicit
+     per-file confirmation from the user.
+
+5. **Report a summary**: numbers of author pages created, updated, unchanged, and obsolete; total quotes processed;
+   and any warnings (missing authors, unknown tags, etc.).
+
+### Implementation Notes
+
+- Use a Python heredoc for the sync so no transient script needs to be created or deleted.
+- The script should be idempotent — safe to run repeatedly.
+- Do not modify any quote files during sync. Sync is read-only on quotes.
+- Always validate the output: confirm file counts, spot-check a large author and a small one.
 
 ---
 
@@ -38,6 +196,8 @@ if any, live alongside it (e.g. `.github/copilot-instructions.md`, `.github/inst
 - Be direct. Implement changes rather than only describing them when the intent is clear.
 - Keep explanations brief; expand only for complex work or when asked.
 - Do not auto-open generated files (reports, HTML) — just report the path.
+- Wrap requested copy-paste Markdown in quadruple backticks so inner triple-backtick fences remain literal.
+- Run independent terminal commands separately; do not chain them with `&&`.
 
 ---
 
@@ -55,6 +215,9 @@ Before committing and pushing:
 - Stage and commit only files or hunks belonging to that unit of work; preserve unrelated and pre-existing staged changes.
 - Push to the current branch's configured upstream. Do not include unrelated unpushed commits without authorization.
 - Report the commit and push result, or any validation, authentication, remote, or sandbox blocker.
+
+Keep partial work local while questions, problems, or pending decisions prevent completion. Do not commit or
+push an incomplete unit of work merely because some files have been changed.
 
 An explicit request to leave work uncommitted or unpushed overrides this standing authorization.
 Other Git mutations still require an explicit user request, including branch or tag changes, merges, rebases,
@@ -286,6 +449,6 @@ framing and wastes their time.
 8. **Prefer editing existing files** over creating new ones; don't create docs to describe changes
    unless requested.
 9. **Never use `lang -c "..."` one-liners for non-trivial code** — the shell mangles quotes/`$()`.
-   Use a heredoc with a quoted delimiter, or write a temp script, run it, then delete it.
+   Use a heredoc with a quoted delimiter, or write a script in `temp/`. Deletion still requires per-file approval.
 10. **Confirm before destructive or hard-to-reverse actions** (deletes, force-push, dropping
     tables, `rm -rf`, modifying shared infra). Take local, reversible actions freely.
