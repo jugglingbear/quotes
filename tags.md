@@ -1,6 +1,6 @@
 # Tags
 
-18 tags across 296 quotes (565 total usages, ~1.9 per quote).
+18 tags across 297 quotes (567 total usages, ~1.9 per quote).
 
 ## Tone
 
@@ -8,7 +8,7 @@
 |-------|-------|--------------------------------|
 | funny |    99 | Humorous, witty, comedic       |
 | crude |    33 | Vulgar, profane, raunchy       |
-| dark  |    47 | Grim, bleak, sinister          |
+| dark  |    48 | Grim, bleak, sinister          |
 | angry |     7 | Wrathful, aggressive, outraged |
 
 ## Depth
@@ -35,7 +35,7 @@
 | insult |    24 | Directed putdown or burn             |
 | faith  |     6 | Religion, spirituality, belief       |
 | family |    11 | Parents, children, home              |
-| death  |     9 | Mortality, dying, the end            |
+| death  |    10 | Mortality, dying, the end            |
 | craft  |    28 | Storytelling, art, creative process  |
 
 ## Meta

@@ -1,11 +1,11 @@
 # Brandon Sanderson
 
-**61 quotes** from **17 works**
+**62 quotes** from **17 works**
 
 ## Tags
 
-`insightful` (28) · `profound` (23) · `funny` (12) · `inspiring` (11) · `clever` (9) · `dark` (9) · `craft` (8) ·
-`comforting` (6) · `angry` (4) · `insult` (4) · `death` (3) · `romantic` (3) · `sad` (3) · `faith` (2) · `favorite` (1)
+`insightful` (28) · `profound` (23) · `funny` (12) · `inspiring` (11) · `dark` (10) · `clever` (9) · `craft` (8) ·
+`comforting` (6) · `angry` (4) · `insult` (4) · `death` (4) · `romantic` (3) · `sad` (3) · `faith` (2) · `favorite` (1)
 · `crude` (1)
 
 *Primary vibes: insightful, profound, funny*
@@ -25,6 +25,7 @@
 
 ### Defiant
 
+- [[I hope you’ve bidden your families farewell]]
 - [[Tentative he put his hands around me]]
 
 ### Isles of the Emberdark
