@@ -1,12 +1,12 @@
 # Tags
 
-18 tags across 297 quotes (567 total usages, ~1.9 per quote).
+18 tags across 298 quotes (570 total usages, ~1.9 per quote).
 
 ## Tone
 
 | Tag   | Count | Description                    |
 |-------|-------|--------------------------------|
-| funny |    99 | Humorous, witty, comedic       |
+| funny |   100 | Humorous, witty, comedic       |
 | crude |    33 | Vulgar, profane, raunchy       |
 | dark  |    48 | Grim, bleak, sinister          |
 | angry |     7 | Wrathful, aggressive, outraged |
@@ -17,7 +17,7 @@
 |------------|-------|------------------------------------|
 | profound   |    75 | Deep truth, philosophical weight   |
 | clever     |    38 | Sharp wordplay, elegant logic      |
-| insightful |    86 | Keen observation, wisdom           |
+| insightful |    87 | Keen observation, wisdom           |
 
 ## Emotional
 
@@ -36,7 +36,7 @@
 | faith  |     6 | Religion, spirituality, belief       |
 | family |    11 | Parents, children, home              |
 | death  |    10 | Mortality, dying, the end            |
-| craft  |    28 | Storytelling, art, creative process  |
+| craft  |    29 | Storytelling, art, creative process  |
 
 ## Meta
 

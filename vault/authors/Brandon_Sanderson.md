@@ -1,10 +1,10 @@
 # Brandon Sanderson
 
-**62 quotes** from **17 works**
+**63 quotes** from **18 works**
 
 ## Tags
 
-`insightful` (28) · `profound` (23) · `funny` (12) · `inspiring` (11) · `dark` (10) · `clever` (9) · `craft` (8) ·
+`insightful` (29) · `profound` (23) · `funny` (13) · `inspiring` (11) · `dark` (10) · `clever` (9) · `craft` (9) ·
 `comforting` (6) · `angry` (4) · `insult` (4) · `death` (4) · `romantic` (3) · `sad` (3) · `faith` (2) · `favorite` (1)
 · `crude` (1)
 
@@ -62,6 +62,10 @@
 ### The Bands of Mourning
 
 - [[It was supposed to be a message]]
+
+### The Fires of December
+
+- [[You might find novels an odd method of research]]
 
 ### The Lost Metal
 
