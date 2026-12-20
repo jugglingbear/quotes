@@ -1,12 +1,12 @@
 # Tags
 
-18 tags across 298 quotes (570 total usages, ~1.9 per quote).
+18 tags across 299 quotes (571 total usages, ~1.9 per quote).
 
 ## Tone
 
 | Tag   | Count | Description                    |
 |-------|-------|--------------------------------|
-| funny |   100 | Humorous, witty, comedic       |
+| funny |   101 | Humorous, witty, comedic       |
 | crude |    33 | Vulgar, profane, raunchy       |
 | dark  |    48 | Grim, bleak, sinister          |
 | angry |     7 | Wrathful, aggressive, outraged |

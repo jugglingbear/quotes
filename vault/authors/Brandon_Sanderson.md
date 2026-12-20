@@ -1,10 +1,10 @@
 # Brandon Sanderson
 
-**63 quotes** from **18 works**
+**64 quotes** from **18 works**
 
 ## Tags
 
-`insightful` (29) · `profound` (23) · `funny` (13) · `inspiring` (11) · `dark` (10) · `clever` (9) · `craft` (9) ·
+`insightful` (29) · `profound` (23) · `funny` (14) · `inspiring` (11) · `dark` (10) · `clever` (9) · `craft` (9) ·
 `comforting` (6) · `angry` (4) · `insult` (4) · `death` (4) · `romantic` (3) · `sad` (3) · `faith` (2) · `favorite` (1)
 · `crude` (1)
 
@@ -65,6 +65,7 @@
 
 ### The Fires of December
 
+- [[He had the uncanny ability to make a mess]]
 - [[You might find novels an odd method of research]]
 
 ### The Lost Metal
