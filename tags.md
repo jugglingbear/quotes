@@ -1,13 +1,13 @@
 # Tags
 
-18 tags across 299 quotes (571 total usages, ~1.9 per quote).
+18 tags across 300 quotes (573 total usages, ~1.9 per quote).
 
 ## Tone
 
 | Tag   | Count | Description                    |
 |-------|-------|--------------------------------|
 | funny |   101 | Humorous, witty, comedic       |
-| crude |    33 | Vulgar, profane, raunchy       |
+| crude |    34 | Vulgar, profane, raunchy       |
 | dark  |    48 | Grim, bleak, sinister          |
 | angry |     7 | Wrathful, aggressive, outraged |
 
@@ -32,7 +32,7 @@
 
 | Tag    | Count | Description                          |
 |--------|-------|--------------------------------------|
-| insult |    24 | Directed putdown or burn             |
+| insult |    25 | Directed putdown or burn             |
 | faith  |     6 | Religion, spirituality, belief       |
 | family |    11 | Parents, children, home              |
 | death  |    10 | Mortality, dying, the end            |
